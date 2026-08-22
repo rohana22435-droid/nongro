@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>GEN Z CHAOS RUN 💿</title>
+
+<link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+<!-- =========================
+     FLOATING DECORATIONS
+========================= -->
+
+<div class="floating f1">💿</div>
+<div class="floating f2">💅</div>
+<div class="floating f3">😭</div>
+<div class="floating f4">✨</div>
+<div class="floating f5">📱</div>
+<div class="floating f6">🪩</div>
+<div class="floating f7">💀</div>
+
+
+<!-- =========================
+     REACTION
+========================= -->
+
+<div id="reaction"></div>
+
+
+<div class="app">
+
+
+<!-- =========================
+     START SCREEN
+========================= -->
+
+<section id="startScreen"
+class="screen active">
+
+    <div class="start-card">
+
+        <div class="sticker sticker-1">💿</div>
+        <div class="sticker sticker-2">💅</div>
+        <div class="sticker sticker-3">😭</div>
+        <div class="sticker sticker-4">📱</div>
+
+        <div class="mini-label">
+            ⚠️ INTERNET BRAIN TEST ⚠️
+        </div>
+
+        <h1 class="logo">
+
+            GEN Z
+            <br>
+            CHAOS RUN
+
+        </h1>
+
+        <div class="start-sub">
+
+            🧠 คุณ Gen Z แค่ไหน?
+
+        </div>
+
+        <div class="rules">
+
+            <p>🔥 12 คำถาม</p>
+
+            <p>⏱️ มีเวลาแค่ 60 วิ</p>
+
+            <p>🔀 ตัวเลือกสลับทุกข้อ</p>
+
+            <p>🧠 Slang + TikTok + ชีวิตวัยรุ่น</p>
+
+            <p>💅 Fashion + Food + Photo + Siam</p>
+
+            <p>🚨 10 วิสุดท้ายระบบจะเริ่มคลั่ง</p>
+
+        </div>
+
+        <button
+        class="start-button"
+        onclick="startGame()">
+
+            START
+            <span>💿</span>
+
+        </button>
+
+        <div class="warning-text">
+
+            ⚠️ คิดนาน = แพ้ชีวิต
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     GAME SCREEN
+========================= -->
+
+<section id="gameScreen"
+class="screen">
+
+
+    <!-- HUD -->
+
+    <div class="hud">
+
+        <div class="hud-box combo-box">
+
+            🔥 COMBO
+
+            <strong id="combo">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="hud-box question-box">
+
+            QUESTION
+
+            <strong>
+                <span id="questionNumber">
+                    1
+                </span>
+                / 12
+            </strong>
+
+        </div>
+
+
+        <div class="hud-box score-box">
+
+            💰 SCORE
+
+            <strong id="score">
+                0
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- WARNING -->
+
+    <div id="warning">
+
+        🚨 เฮ้ยยยยยย!!!
+        เหลือเวลาไม่ถึง 10 วิแล้ว 😭
+
+    </div>
+
+
+    <!-- TIMER -->
+
+    <div class="timer-wrapper">
+
+        <div class="timer-bg">
+
+            <div id="timerBar"></div>
+
+        </div>
+
+        <div id="timerText">
+            60.0
+        </div>
+
+    </div>
+
+
+    <!-- GAME CARD -->
+
+    <div class="game-card">
+
+        <div
+        id="category"
+        class="category">
+
+        </div>
+
+
+        <div
+        id="questionImage"
+        class="question-image">
+
+        </div>
+
+
+        <h2
+        id="question"
+        class="question">
+
+        </h2>
+
+
+        <p
+        id="sub"
+        class="sub">
+
+        </p>
+
+
+        <div
+        id="options"
+        class="options">
+
+        </div>
+
+    </div>
+
+
+    <div class="bottom-text">
+
+        ⚡ ตอบไวไว้ก่อน
+        เดี๋ยวค่อยเสียใจทีหลัง
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     RESULT SCREEN
+========================= -->
+
+<section id="resultScreen"
+class="screen">
+
+    <div class="result-card">
+
+        <div class="result-sticker">
+            👑
+        </div>
+
+        <div class="result-small">
+            YOUR INTERNET DNA
+        </div>
+
+        <h1 class="result-title">
+
+            GEN Z
+            <br>
+            CHECK
+
+        </h1>
+
+
+        <div
+        id="percent"
+        class="percent">
+
+            0%
+
+        </div>
+
+
+        <div
+        id="resultRank"
+        class="result-rank">
+
+        </div>
+
+
+        <p
+        id="resultDescription"
+        class="result-description">
+
+        </p>
+
+
+        <div
+        id="quote"
+        class="quote">
+
+        </div>
+
+
+        <!-- STATS -->
+
+        <div class="stats">
+
+            <div class="stat">
+
+                <span>💰</span>
+
+                <small>
+                    SCORE
+                </small>
+
+                <strong
+                id="finalScore">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="stat">
+
+                <span>🔥</span>
+
+                <small>
+                    BEST COMBO
+                </small>
+
+                <strong
+                id="finalCombo">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="stat">
+
+                <span>⏱️</span>
+
+                <small>
+                    TIME
+                </small>
+
+                <strong
+                id="finalTime">
+                    0s
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <button
+        class="restart"
+        onclick="restartGame()">
+
+            🔄 เล่นอีกที
+
+        </button>
+
+
+        <div class="final-footer">
+
+            TOUCH GRASS 🌱
+            OR
+            STAY ONLINE 💀
+
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
